@@ -1,8 +1,8 @@
-<h1 align="center">Émile packs</h1>
+<h1 align="center">EvolveCut packs</h1>
 
 <p align="center">
-  <b>The free, open parts films are made of — shaders, sounds, instruments — each with a guide an AI reads before it uses one.</b><br>
-  For <a href="https://emilefilm.com">Émile</a>, the video editor built for AI — and for any coding agent that makes video.
+  <b>Free filters, transitions, sounds, instruments and motion packs for EvolveCut.</b><br>
+  <a href="https://evolvecut.app">Website</a> · <a href="https://github.com/EvolveCut/evolvecut-releases">Download EvolveCut</a> · <a href="https://evolvecut.app/tutorials/">Tutorials</a>
 </p>
 
 <p align="center">
@@ -29,24 +29,24 @@
 
 One kind of part per section; more kinds will come, each a section of its own.
 
-| Kind | What | For your own agent | In Émile |
+| Kind | What | For your own agent | In EvolveCut |
 |---|---|---|---|
 | [Shaders](#shaders) | 15 filters and 4 transitions, GLSL with a WebGL2 runner | [`skills/emile-shaders`](skills/emile-shaders/SKILL.md) | a filter clip over the tracks under it, a transition between two clips |
 | Looks | 3 looks: a named set of filters with their values (`emile/looks/`: pink phosphor, receipt, direct flash finish) | each pack's `SKILL.md` | laid at once, each filter a filter clip on its own track |
 | [Sounds](#sounds) | 112 sound effects, 8 for each kind of moment, CC0 WAV, each marked with the moment it goes on | [`skills/emile-sounds`](skills/emile-sounds/SKILL.md) | an effect clip at the moment it is heard |
 | [Instruments](#instruments) | 9 sampled instruments (SFZ over CC0 samples) | — (they need an SFZ player; the samples are a release asset) | the film's music, written as a score and played on them |
-| [Actions](#actions) | 1,045 motions for a 3D figure in 115 sets: KayKit and Quaternius (CC0, glTF), 100STYLE's hundred ways of walking (CC BY 4.0, BVH); each with a sentence in English and Chinese | — (any BVH or glTF reader; the motion files are a release asset) | a figure in a 3D clip walks, sits, waves, fights as one of them (code2film now; Émile's 3D clips to come) |
-| [Reference Skills](#reference-skills) | Guides an AI reads before it chooses: scoring, sound across a cut, choosing filters, looking things up, subtitle styles | [`guides/`](guides) | read by Émile's AI with the task they belong to |
+| [Actions](#actions) | 1,045 motions for a 3D figure in 115 sets: KayKit and Quaternius (CC0, glTF), 100STYLE's hundred ways of walking (CC BY 4.0, BVH); each with a sentence in English and Chinese | — (any BVH or glTF reader; the motion files are a release asset) | a figure in a 3D clip walks, sits, waves, fights as one of them (code2film now; EvolveCut's 3D clips to come) |
+| [Reference Skills](#reference-skills) | Guides an AI reads before it chooses: scoring, sound across a cut, choosing filters, looking things up, subtitle styles | [`guides/`](guides) | read by EvolveCut's AI with the task they belong to |
 
 ### Where things are
 
 | You want | Look in |
 |---|---|
 | Something to install in your own agent | [`skills/`](skills): each folder is a Skill, copied away whole (`emile-shaders`, `emile-sounds`) |
-| How Émile's AI chooses and uses the parts | [`guides/`](guides), by subject: [`filters/`](guides/filters), [`music/`](guides/music), [`sound/`](guides/sound), [`subtitles/`](guides/subtitles), [`editing/`](guides/editing), [`research/`](guides/research) |
+| How EvolveCut's AI chooses and uses the parts | [`guides/`](guides), by subject: [`filters/`](guides/filters), [`music/`](guides/music), [`sound/`](guides/sound), [`subtitles/`](guides/subtitles), [`editing/`](guides/editing), [`research/`](guides/research) |
 | The parts themselves | [`emile/`](emile), by kind: [`filters/`](emile/filters), [`transitions/`](emile/transitions), [`sounds/`](emile/sounds), [`instruments/`](emile/instruments), [`actions/`](emile/actions) |
 
-Everything is listed in a signed `index.json`; Émile downloads a part the first time a film uses it and checks every file against the index.
+Everything is listed in a signed `index.json`; EvolveCut downloads a part the first time a film uses it and checks every file against the index.
 
 ## Shaders
 
@@ -54,7 +54,7 @@ Everything is listed in a signed `index.json`; Émile downloads a part the first
 
 ### What it does
 
-Tell Émile's AI how a moment should feel, and it lays the right filter over it: it picks the pack by what each one brings, reads that pack's guide, and sets it the way the guide says. You never need a filter's name or a parameter.
+Tell EvolveCut's AI how a moment should feel, and it lays the right filter over it: it picks the pack by what each one brings, reads that pack's guide, and sets it the way the guide says. You never need a filter's name or a parameter.
 
 | Say | What happens |
 |---|---|
@@ -69,11 +69,11 @@ Most filters are an accent: a few seconds on the moment that calls for them — 
 
 <img src="docs/gallery-interface.jpg" width="100%" alt="An app's interface through all fifteen filters: the strong ones make its words hard to read">
 
-Every guide says how long its filter holds up, and Émile's AI keeps to it unless you ask for more. The exceptions are finishes light enough to read as a surface: a little grain, paper under an illustrated film, a faint lens fringe.
+Every guide says how long its filter holds up, and EvolveCut's AI keeps to it unless you ask for more. The exceptions are finishes light enough to read as a surface: a little grain, paper under an illustrated film, a faint lens fringe.
 
 #### By kind of film
 
-A filter that lifts a music video can ruin a product demo. [`guides/filters/choosing-filters`](guides/filters/choosing-filters/SKILL.md) sorts all fifteen across 29 kinds of film, from product launches, software demos and customer stories to vlogs, music videos, AI short dramas and sports highlights: which may run long, which only for a moment, which to avoid. Each kind was checked by drawing two photographs of it under every filter. In Émile it is an official reference Skill you can bring into a chat; any agent can read it.
+A filter that lifts a music video can ruin a product demo. [`guides/filters/choosing-filters`](guides/filters/choosing-filters/SKILL.md) sorts all fifteen across 29 kinds of film, from product launches, software demos and customer stories to vlogs, music videos, AI short dramas and sports highlights: which may run long, which only for a moment, which to avoid. Each kind was checked by drawing two photographs of it under every filter. In EvolveCut it is an official reference Skill you can bring into a chat; any agent can read it.
 
 ### The filters
 
@@ -166,11 +166,11 @@ A hundred and twelve short sound effects to lay where something happens on scree
 | `sweep` | a pass-by, left to right, whose peak is the moment |
 | `ambience` (`bed-*`) | a room, a building, a city at night, wind, rain, water: for footage without sound |
 
-The first eight kinds were chosen by ear from Kenney's CC0 audio packs (Interface Sounds, UI Audio, Digital Audio, Sci-fi Sounds) and rubberduck's CC0 breaking, falling and hit sounds; [`scripts/sounds.json`](scripts/sounds.json) lists the choice and [`scripts/sounds.mjs`](scripts/sounds.mjs) makes the packs from the original files. The transition sounds and the beds (`riser`, `swell`, `boom`, `sub-drop`, `sweep`, `bed`) are synthesised by [`scripts/transitions.mjs`](scripts/transitions.mjs), layered as a sound designer would (a Shepard tone, a reversed cymbal, a falling low thump in a hall, a pass-by moving left to right), the same every time, so each one's cut is exact. In Émile the AI picks one by its tag and description and lays it as an effect clip; [`skills/emile-sounds`](skills/emile-sounds/SKILL.md) gives the same sounds to any agent, with the rules for using them and how to mix one into a video with ffmpeg.
+The first eight kinds were chosen by ear from Kenney's CC0 audio packs (Interface Sounds, UI Audio, Digital Audio, Sci-fi Sounds) and rubberduck's CC0 breaking, falling and hit sounds; [`scripts/sounds.json`](scripts/sounds.json) lists the choice and [`scripts/sounds.mjs`](scripts/sounds.mjs) makes the packs from the original files. The transition sounds and the beds (`riser`, `swell`, `boom`, `sub-drop`, `sweep`, `bed`) are synthesised by [`scripts/transitions.mjs`](scripts/transitions.mjs), layered as a sound designer would (a Shepard tone, a reversed cymbal, a falling low thump in a hall, a pass-by moving left to right), the same every time, so each one's cut is exact. In EvolveCut the AI picks one by its tag and description and lays it as an effect clip; [`skills/emile-sounds`](skills/emile-sounds/SKILL.md) gives the same sounds to any agent, with the rules for using them and how to mix one into a video with ffmpeg.
 
 ## Instruments
 
-A film's music in Émile is written as a score and played on these instruments on the Mac (calm, cinematic, warm: the chords change and the hits land on the cuts); what the instruments can't play (electronic, pop, hip-hop, rock, a band) comes from a music library. [`skills/scoring`](guides/music/scoring/SKILL.md) says which suits a film and how to write a score that follows the cuts. Every instrument is an SFZ over CC0 samples, made by [`scripts/instruments.mjs`](scripts/instruments.mjs) from libraries at pinned commits; its samples are published as a release asset ([`assets`](https://github.com/EmileFilm/emile-packs/releases/tag/assets)), not in the repository (like every sound's WAV: the repository stays small enough for the CDN that serves it), and each has a phrase played on it (`preview.m4a`).
+A film's music in EvolveCut is written as a score and played on these instruments on the Mac (calm, cinematic, warm: the chords change and the hits land on the cuts); what the instruments can't play (electronic, pop, hip-hop, rock, a band) comes from a music library. [`skills/scoring`](guides/music/scoring/SKILL.md) says which suits a film and how to write a score that follows the cuts. Every instrument is an SFZ over CC0 samples, made by [`scripts/instruments.mjs`](scripts/instruments.mjs) from libraries at pinned commits; its samples are published as a release asset ([`assets`](https://github.com/EvolveCut/evolvecut-packs/releases/tag/assets)), not in the repository (like every sound's WAV: the repository stays small enough for the CDN that serves it), and each has a phrase played on it (`preview.m4a`).
 
 | Instrument | | From |
 |---|---|---|
@@ -181,11 +181,11 @@ A film's music in Émile is written as a score and played on these instruments o
 | `emile/drums` | An acoustic kit: kick, snare, hi-hats, crash | Virtuosity Drums |
 | `emile/cinematic-perc` | A bass drum, a timpani, cymbal swells: weight on a cut | VCSL |
 
-Any SFZ player plays them (Émile uses [sfizz](https://github.com/sfztools/sfizz)): unpack an instrument's samples asset into its folder, beside its `instrument.sfz`.
+Any SFZ player plays them (EvolveCut uses [sfizz](https://github.com/sfztools/sfizz)): unpack an instrument's samples asset into its folder, beside its `instrument.sfz`.
 
 ## Actions
 
-Recorded and hand-made motion for a figure in a 3D scene: one pack a set (`emile/actions/<name>/pack.json`), each action named `<pack id>:<clip id>` and said in a sentence in English and Chinese: what it is, where it goes and how far, what the scene must have (a seat, a step). The sentence is what an AI chooses by. The motion files are a release asset (`<publisher>-<name>-<version>-motion.zip` on [`assets`](https://github.com/EmileFilm/emile-packs/releases/tag/assets)), not in the repository; BVH at 30 frames a second, without the T-pose a recording opens on; glTF as it came.
+Recorded and hand-made motion for a figure in a 3D scene: one pack a set (`emile/actions/<name>/pack.json`), each action named `<pack id>:<clip id>` and said in a sentence in English and Chinese: what it is, where it goes and how far, what the scene must have (a seat, a step). The sentence is what an AI chooses by. The motion files are a release asset (`<publisher>-<name>-<version>-motion.zip` on [`assets`](https://github.com/EvolveCut/evolvecut-packs/releases/tag/assets)), not in the repository; BVH at 30 frames a second, without the T-pose a recording opens on; glTF as it came.
 
 | Packs | Actions | From | Licence |
 |---|---|---|---|
@@ -195,36 +195,36 @@ Recorded and hand-made motion for a figure in a 3D scene: one pack a set (`emile
 
 KayKit's walks and runs stay in place (made for games); Quaternius' and 100STYLE's go where they went. The CMU motion capture library (2,716 actions, cut by an AI looking at each take, from 2,546 takes) is made but held back until its terms of use are confirmed.
 
-code2film (in the Émile repository, to be published on its own) plays them on its mannequin or any figure with VRM's bone names, whatever the recording's skeleton (`code2film actions search 坐下 --packs=<this repository>` finds them by their words). [`scripts/actions.mjs`](scripts/actions.mjs) makes the packs from the libraries as downloaded ([`scripts/actions.json`](scripts/actions.json): what each animation is, the CMU cuts and their words); [`scripts/actions-look.mjs`](scripts/actions-look.mjs) draws what the AI looked at to cut them.
+code2film (in the EvolveCut repository, to be published on its own) plays them on its mannequin or any figure with VRM's bone names, whatever the recording's skeleton (`code2film actions search 坐下 --packs=<this repository>` finds them by their words). [`scripts/actions.mjs`](scripts/actions.mjs) makes the packs from the libraries as downloaded ([`scripts/actions.json`](scripts/actions.json): what each animation is, the CMU cuts and their words); [`scripts/actions-look.mjs`](scripts/actions-look.mjs) draws what the AI looked at to cut them.
 
 ## Reference Skills
 
-Guides Émile's AI reads before it chooses, written for an AI and readable by any agent: [`sound-transitions`](guides/sound/sound-transitions/SKILL.md) (a film's sound following its picture's feeling, as editors do it: look at the cut film first, find its sections and moments, then a checklist of the few moves the picture asks for), with a page for each move in its `references/`: [`muffle-release`](guides/sound/sound-transitions/references/muffle-release.md) (muffled before the jump, opened on it), [`ambience-carry`](guides/sound/sound-transitions/references/ambience-carry.md) (a place's sound carried across a cut), [`music-sections`](guides/sound/sound-transitions/references/music-sections.md) (a music for each section, handed over with a riser and a hit), [`strong-ending`](guides/sound/sound-transitions/references/strong-ending.md), [`match-cut`](guides/sound/sound-transitions/references/match-cut.md); [`scoring`](guides/music/scoring/SKILL.md) (a film's music: score or generate, tempo from the cuts, voicing, and which genres to prompt for), [`choosing-filters`](guides/filters/choosing-filters/SKILL.md) (which filter for which moment and kind of film), [`research`](guides/research/SKILL.md) (looking things up: what to search, which pages to trust, how to check a number), and the subtitle styles (`guides/subtitles/subtitle-<style>/`, each with an example page).
+Guides EvolveCut's AI reads before it chooses, written for an AI and readable by any agent: [`sound-transitions`](guides/sound/sound-transitions/SKILL.md) (a film's sound following its picture's feeling, as editors do it: look at the cut film first, find its sections and moments, then a checklist of the few moves the picture asks for), with a page for each move in its `references/`: [`muffle-release`](guides/sound/sound-transitions/references/muffle-release.md) (muffled before the jump, opened on it), [`ambience-carry`](guides/sound/sound-transitions/references/ambience-carry.md) (a place's sound carried across a cut), [`music-sections`](guides/sound/sound-transitions/references/music-sections.md) (a music for each section, handed over with a riser and a hit), [`strong-ending`](guides/sound/sound-transitions/references/strong-ending.md), [`match-cut`](guides/sound/sound-transitions/references/match-cut.md); [`scoring`](guides/music/scoring/SKILL.md) (a film's music: score or generate, tempo from the cuts, voicing, and which genres to prompt for), [`choosing-filters`](guides/filters/choosing-filters/SKILL.md) (which filter for which moment and kind of film), [`research`](guides/research/SKILL.md) (looking things up: what to search, which pages to trust, how to check a number), and the subtitle styles (`guides/subtitles/subtitle-<style>/`, each with an example page).
 
 ## Use them
 
-### In Émile
+### In EvolveCut
 
-Nothing to install. Say what you want in the chat, or type `#` and a filter's name; the first time a film uses a pack Émile downloads it from here, checks every file against the signed index, and keeps it for offline use. A filter is a clip on the timeline: it changes every track under it for as long as it lasts. Ask for music and the AI either writes a score for the film and plays it on the instruments, or generates a track in the style you name (its model, about 1 GB, is downloaded once you agree); a sound is an effect clip at the moment it is heard.
+Nothing to install. Say what you want in the chat, or type `#` and a filter's name; the first time a film uses a pack EvolveCut downloads it from here, checks every file against the signed index, and keeps it for offline use. A filter is a clip on the timeline: it changes every track under it for as long as it lasts. Ask for music and the AI either writes a score for the film and plays it on the instruments, or generates a track in the style you name (its model, about 1 GB, is downloaded once you agree); a sound is an effect clip at the moment it is heard.
 
 ### With your own agent
 
 `skills/emile-shaders/` is a Skill: copy that one folder into your agent's skills folder and it carries everything it needs: every filter's and transition's `shader.glsl`, `pack.json` and `SKILL.md`, a one-file WebGL2 runner, an example page and the references. For Claude Code that is `.claude/skills/` in your project (or `~/.claude/skills/` for every project):
 
 ```bash
-git clone --depth 1 https://github.com/EmileFilm/emile-packs.git
-cp -R emile-packs/skills/emile-shaders .claude/skills/
+git clone --depth 1 https://github.com/EvolveCut/evolvecut-packs.git
+cp -R evolvecut-packs/skills/emile-shaders .claude/skills/
 ```
 
 Then ask for the look ("put a halftone on the video in this page"): the agent finds the Skill, reads the filter's guide and wires the shader into your page. For any other agent, put the folder wherever it reads Skills from.
 
-The sounds come as one download, since their files are not in the repository: unpack `emile-sounds-<version>.zip` (the newest, from the [`assets`](https://github.com/EmileFilm/emile-packs/releases/tag/assets) release) into `.claude/skills/`, then ask for them ("add a click when the button is pressed at 3.2 s"). The agent picks one by its tag and how it sounds, and mixes it in with ffmpeg as the Skill shows.
+The sounds come as one download, since their files are not in the repository: unpack `emile-sounds-<version>.zip` (the newest, from the [`assets`](https://github.com/EvolveCut/evolvecut-packs/releases/tag/assets) release) into `.claude/skills/`, then ask for them ("add a click when the button is pressed at 3.2 s"). The agent picks one by its tag and how it sounds, and mixes it in with ffmpeg as the Skill shows.
 
 Without installing: hand your agent this repository's link, or clone it next to your project and point the agent at `skills/emile-shaders/SKILL.md` or `skills/emile-sounds/SKILL.md`.
 
 ### In your own code
 
-`skills/emile-shaders/emile-shaders.js` runs any of the shaders with plain WebGL2, unchanged: a filter over an image, a `<video>` or a canvas, a transition between two pictures. `references/wiring.md` shows each in a few lines and what to keep when you wire them into another renderer; `references/contract.md` is the shader contract and the exact GLSL wrap Émile uses. Open `skills/emile-shaders/example.html` (straight from the folder, no server) to see every effect with its parameters as sliders.
+`skills/emile-shaders/emile-shaders.js` runs any of the shaders with plain WebGL2, unchanged: a filter over an image, a `<video>` or a canvas, a transition between two pictures. `references/wiring.md` shows each in a few lines and what to keep when you wire them into another renderer; `references/contract.md` is the shader contract and the exact GLSL wrap EvolveCut uses. Open `skills/emile-shaders/example.html` (straight from the folder, no server) to see every effect with its parameters as sliders.
 
 ## Reading a SKILL.md
 
@@ -273,7 +273,7 @@ A folder `<publisher>/<kind>/<name>/`, the kind being `filters`, `transitions`, 
 
 Few good ones over many. A filter is published when it clears this, not when it compiles.
 
-**Measured** by `scripts/review.mjs`, which draws each filter with Émile's own compositor over a product on a backdrop by day and by night, a product's screen, shapes on nothing, and the photographs given to it (portraits above all: a face is where a filter fails first):
+**Measured** by `scripts/review.mjs`, which draws each filter with EvolveCut's own compositor over a product on a backdrop by day and by night, a product's screen, shapes on nothing, and the photographs given to it (portraits above all: a face is where a filter fails first):
 
 ```bash
 node scripts/review.mjs --out <a folder outside this repository> --photo <portrait.jpg> --photo <another.jpg>
@@ -296,16 +296,16 @@ node scripts/review.mjs --out <folder> --photo <portrait.jpg> --quick --no-measu
 </details>
 
 <details>
-<summary><b>Previews</b>: the still and the loop on each card in Émile</summary>
+<summary><b>Previews</b>: the still and the loop on each card in EvolveCut</summary>
 
-Beside each pack's files lie `preview.mp4` (4 seconds, silent, a loop, 854 × 480, H.264, a few hundred KB) and `preview.jpg` (a settled frame). They are not part of the pack: `index.json` lists them apart (`preview: { video, still }`, each with its size and SHA-256, under the same signature), so a new preview changes no version, and a film using a pack never downloads its preview. Émile fetches one only when its card scrolls into view (the still) or is hovered (the video). Only people look at them; Émile's agent chooses by the words.
+Beside each pack's files lie `preview.mp4` (4 seconds, silent, a loop, 854 × 480, H.264, a few hundred KB) and `preview.jpg` (a settled frame). They are not part of the pack: `index.json` lists them apart (`preview: { video, still }`, each with its size and SHA-256, under the same signature), so a new preview changes no version, and a film using a pack never downloads its preview. EvolveCut fetches one only when its card scrolls into view (the still) or is hovered (the video). Only people look at them; EvolveCut's agent chooses by the words.
 
-`scripts/previews.mjs` draws them with Émile's own compositor: a filter wiped in from the left over a clip of its own, held, and wiped back (each filter has the kind of picture its guide says it is for: bloom a street at night with points of light, edge-glow a dancer's silhouette against the sky, vhs children on a beach); a transition once from card A (deep blue, a big orange A) into card B (orange, a big blue B), so its movement reads at a glance. The footage is Pexels clips under the Pexels License, one per filter, recorded in `scripts/footage.json` under the filter's name (a new filter needs its clip recorded there before its preview can be drawn) and never kept here. The build never draws a preview, so building twice changes nothing; it stops when a pack, or a Skill whose front matter says `kind: look` (it changes the picture), has no preview. A Skill that is only a function (`kind: tool`, or none) has none and isn't in 灵感: Émile lists it in the chat's Skill button.
+`scripts/previews.mjs` draws them with EvolveCut's own compositor: a filter wiped in from the left over a clip of its own, held, and wiped back (each filter has the kind of picture its guide says it is for: bloom a street at night with points of light, edge-glow a dancer's silhouette against the sky, vhs children on a beach); a transition once from card A (deep blue, a big orange A) into card B (orange, a big blue B), so its movement reads at a glance. The footage is Pexels clips under the Pexels License, one per filter, recorded in `scripts/footage.json` under the filter's name (a new filter needs its clip recorded there before its preview can be drawn) and never kept here. The build never draws a preview, so building twice changes nothing; it stops when a pack, or a Skill whose front matter says `kind: look` (it changes the picture), has no preview. A Skill that is only a function (`kind: tool`, or none) has none and isn't in 灵感: EvolveCut lists it in the chat's Skill button.
 
 ```bash
 node scripts/previews.mjs --footage <a folder outside this repository>            # the packs without one (--footage only needed for a filter)
 node scripts/previews.mjs --footage <folder> halftone wipe                         # these again (--all: every one)
-node scripts/previews.mjs --skill <name> --footage <folder> --out <folder outside>   # a candidate for an official Skill with kind: look, made by Émile's agent: look at it, then copy it into its folder in guides/
+node scripts/previews.mjs --skill <name> --footage <folder> --out <folder outside>   # a candidate for an official Skill with kind: look, made by EvolveCut's agent: look at it, then copy it into its folder in guides/
 ```
 
 </details>
@@ -313,9 +313,9 @@ node scripts/previews.mjs --skill <name> --footage <folder> --out <folder outsid
 <details>
 <summary><b>Releases</b>: the signed index</summary>
 
-`index.json` lists every pack's newest version with each file's size and SHA-256; `index.json.sig` is its Ed25519 signature. Émile holds the public key, refuses an index whose signature doesn't match, and keeps out a pack with a file whose hash doesn't. Files are served by jsDelivr from the release's tag.
+`index.json` lists every pack's newest version with each file's size and SHA-256; `index.json.sig` is its Ed25519 signature. EvolveCut holds the public key, refuses an index whose signature doesn't match, and keeps out a pack with a file whose hash doesn't. Files are served by jsDelivr from the release's tag.
 
-To publish, with the Émile repository beside this one:
+To publish, with the EvolveCut repository beside this one:
 
 ```bash
 node scripts/build.mjs --check                        # check every pack, write nothing
@@ -330,4 +330,4 @@ The check compiles every shader with WebGL2 in Chrome and in the Mac's WebKit, s
 
 ## Licence
 
-The shaders, guides and scripts: MIT (see `LICENSE`). The sounds, the instruments' samples and the KayKit and Quaternius actions: CC0, as their sources released them; the 100STYLE actions: CC BY 4.0 (each pack's `sources`). Every shader, name and parameter here is written for Émile; none copies another product's code, presets or examples. The portrait in the previews is by [Studio Urbano](https://www.pexels.com/@studio-urbano-922916462/) on [Pexels](https://www.pexels.com/photo/portrait-of-brunette-woman-in-a-forest-20001072/), under the Pexels License; the other pictures are drawn by `scripts/pictures.js`. Each filter's `preview.mp4` and `preview.jpg` are drawn over a Pexels clip under the Pexels License, [by cottonbro studio](https://www.pexels.com/video/6263195/) (`scripts/footage.json`).
+The shaders, guides and scripts: MIT (see `LICENSE`). The sounds, the instruments' samples and the KayKit and Quaternius actions: CC0, as their sources released them; the 100STYLE actions: CC BY 4.0 (each pack's `sources`). Every shader, name and parameter here is written for EvolveCut; none copies another product's code, presets or examples. The portrait in the previews is by [Studio Urbano](https://www.pexels.com/@studio-urbano-922916462/) on [Pexels](https://www.pexels.com/photo/portrait-of-brunette-woman-in-a-forest-20001072/), under the Pexels License; the other pictures are drawn by `scripts/pictures.js`. Each filter's `preview.mp4` and `preview.jpg` are drawn over a Pexels clip under the Pexels License, [by cottonbro studio](https://www.pexels.com/video/6263195/) (`scripts/footage.json`).
