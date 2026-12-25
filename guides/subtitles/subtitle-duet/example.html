@@ -1,0 +1,60 @@
+<div class="subs" data-voice="">
+  <div class="band"><div class="sub"></div></div>
+</div>
+<script type="application/json" data-words>[{"text":"Make","at":0,"end":0.42,"space":" ","kw":false},{"text":"it","at":0.42,"end":0.84,"space":" ","kw":true},{"text":"matter.","at":0.84,"end":2,"space":" ","kw":true}]</script>
+<style>
+  .subs { position: absolute; inset: 0; --sub-ink: #fff; --sub-shadow: #060914; }
+  .band { position: absolute; left: var(--band-left); top: var(--band-top); width: var(--band-width); height: var(--band-height); display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); }
+  .sub { max-width: 100%; text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+    font: 800 calc(var(--band-height) * 0.32)/1.14 'Manrope', sans-serif; color: var(--sub-ink);
+    text-shadow: 0 .025em .085em color-mix(in srgb, var(--sub-shadow) 72%, transparent), 0 .055em .32em color-mix(in srgb, var(--sub-shadow) 55%, transparent); }
+  .w { display: inline-block; max-width: 100%; }
+  .sub { letter-spacing: -.045em; }
+  .sub[data-cjk="1"] { letter-spacing: 0; }
+  .lead { display: block; font: italic 500 0.86em/1.1 'Newsreader', 'LXGW Marker Gothic', sans-serif; opacity: .84; letter-spacing: -.01em; }
+  .sub[data-cjk="1"] .lead { font-style: normal; font-weight: 400; letter-spacing: .025em; }
+  .w { --lift: clamp(0, (var(--age) - .065) * 6, 1); opacity: var(--lift); transform: translateY(calc(.14em * (1 - var(--lift)))); }
+  .lead .w { opacity: var(--in); transform: none; }
+</style>
+<script type="module">
+  import { subtitle } from 'engine/subtitle.js'
+
+  function splitLead(box) {
+    const words = [...box.querySelectorAll('.w')]
+    if (words.length < 2) return
+    const key = words.findIndex(w => w.classList.contains('kw'))
+    let end = key > 0 ? key : Math.max(1, Math.floor(words.length * .4))
+    while (end < words.length && /^[，。、！？；：,.!?;:]/u.test(words[end].textContent)) end++
+    if (key < 1 && end === 1 && /^[\u3400-\u9fff]$/u.test(words[0].textContent)) {
+      if (words.length < 3) return
+      end++
+    }
+    if (key < 1 && end < words.length && /^[的地得]$/u.test(words[end].textContent)) end++
+    if (end === words.length) return
+    const lead = document.createElement('span')
+    lead.className = 'lead'
+    while (box.firstChild !== words[end]) lead.append(box.firstChild)
+    box.prepend(lead)
+  }
+
+  export function draw(t, ctx) {
+    subtitle(t, ctx, { words: 'line', chunk: [19, 9], enter: .16 })
+    const line = ctx.root.querySelector('.sub')
+    if (line.dataset.shown !== '1') return
+    splitLead(line)
+    if (line.dataset.cjk === '1') {
+      const words = [...line.querySelectorAll('.w')]
+      for (let i = 1; i < words.length; i++) {
+        const a = words[i - 1], b = words[i]
+        if (a.parentNode !== b.parentNode) continue
+        const pair = a.textContent.slice(-1) + b.textContent[0]
+        if (/[\u3400-\u9fff][a-z0-9]|[a-z0-9][\u3400-\u9fff]/i.test(pair)) b.style.paddingInlineStart = '.12em'
+      }
+    }
+    line.style.removeProperty('font-size')
+    const height = line.parentElement.clientHeight
+    if (height && line.offsetHeight > height) {
+      line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * height / line.offsetHeight * .96) + 'px'
+    }
+  }
+</script>

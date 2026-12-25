@@ -1,0 +1,39 @@
+<div class="subs" data-voice="">
+  <div class="band"><div class="sub"></div></div>
+</div>
+<script type="application/json" data-words>[{"text":"Make","at":0,"end":0.42,"space":" ","kw":false},{"text":"it","at":0.42,"end":0.84,"space":" ","kw":true},{"text":"matter.","at":0.84,"end":2,"space":" ","kw":true}]</script>
+<style>
+  .subs { position: absolute; inset: 0; --sub-ink: #fff; --sub-shadow: #060914; }
+  .band { position: absolute; left: var(--band-left); top: var(--band-top); width: var(--band-width); height: var(--band-height); display: grid; place-items: center; grid-template-columns: minmax(0, 1fr); }
+  .sub { max-width: 100%; text-align: center; text-wrap: balance; overflow-wrap: anywhere;
+    font: 750 calc(var(--band-height) * 0.34)/1.14 'DM Sans', sans-serif; color: var(--sub-ink);
+    text-shadow: 0 .025em .085em color-mix(in srgb, var(--sub-shadow) 72%, transparent), 0 .055em .32em color-mix(in srgb, var(--sub-shadow) 55%, transparent); }
+  .w { display: inline-block; max-width: 100%; }
+  .sub { letter-spacing: -.052em; }
+  .sub[data-cjk="1"] { letter-spacing: -.015em; }
+  .next { opacity: .48; filter: blur(.045em); }
+  .on { opacity: calc(.48 + .52 * var(--in)); filter: blur(calc(.045em * (1 - var(--in)))); transform: translateY(calc(.11em * (1 - var(--in)))); }
+</style>
+<script type="module">
+  import { subtitle } from 'engine/subtitle.js'
+
+  export function draw(t, ctx) {
+    subtitle(t, ctx, { words: 'follow', chunk: [19, 9], enter: .16 })
+    const line = ctx.root.querySelector('.sub')
+    if (line.dataset.shown !== '1') return
+    if (line.dataset.cjk === '1') {
+      const words = [...line.querySelectorAll('.w')]
+      for (let i = 1; i < words.length; i++) {
+        const a = words[i - 1], b = words[i]
+        if (a.parentNode !== b.parentNode) continue
+        const pair = a.textContent.slice(-1) + b.textContent[0]
+        if (/[\u3400-\u9fff][a-z0-9]|[a-z0-9][\u3400-\u9fff]/i.test(pair)) b.style.paddingInlineStart = '.12em'
+      }
+    }
+    line.style.removeProperty('font-size')
+    const height = line.parentElement.clientHeight
+    if (height && line.offsetHeight > height) {
+      line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * height / line.offsetHeight * .96) + 'px'
+    }
+  }
+</script>

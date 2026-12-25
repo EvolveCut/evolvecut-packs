@@ -1,7 +1,7 @@
 {
  "format": 1,
- "tag": "v1.3.0",
- "published": "2026-12-01T09:07:45.556Z",
+ "tag": "v1.3.1",
+ "published": "2026-12-25T04:24:05.866Z",
  "contract": 4,
  "packs": [
   {
@@ -24172,6 +24172,43 @@
    ]
   },
   {
+   "name": "subtitle-duet",
+   "folder": "guides/subtitles/subtitle-duet/",
+   "title": "双行重音 · duet",
+   "description": "双行重音 · Manrope / Newsreader / LXGW Marker Gothic. A quiet lead-in above a strong answer. Mark the answer as a keyword.",
+   "kind": "look",
+   "tags": [
+    "bold",
+    "line"
+   ],
+   "licence": "MIT",
+   "digest": "20883691c58d7056c602be40d6db66a92b6e9a670d1915df4d03149245247662",
+   "preview": {
+    "video": {
+     "path": "preview.mp4",
+     "bytes": 38324,
+     "sha256": "d2c2d1855c93f736fd7ff9a8a3fb53adde161ad0632da7a70d960f0c07f94e7f"
+    },
+    "still": {
+     "path": "preview.jpg",
+     "bytes": 14511,
+     "sha256": "76b8a9036ee2d9f532fa0d807633a29c0d004ad479f13b239307c256f636a357"
+    }
+   },
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 688,
+     "sha256": "01bc9a79abfa086fe4ff3107face725199ec01e7fa51ba06b538e97ce6b1b3b2"
+    },
+    {
+     "path": "example.html",
+     "bytes": 3299,
+     "sha256": "f5734eed576c9a305125cb949a75a4174d3f9dd77d4f97f6c9e51dc073e2db5b"
+    }
+   ]
+  },
+  {
    "name": "subtitle-editorial",
    "folder": "guides/subtitles/subtitle-editorial/",
    "title": "Editorial subtitles",
@@ -24205,6 +24242,80 @@
      "path": "example.html",
      "bytes": 1661,
      "sha256": "a03bfc13a71def2d56903c97880211cf81a02e20f696882323a69c04bcad9046"
+    }
+   ]
+  },
+  {
+   "name": "subtitle-focus",
+   "folder": "guides/subtitles/subtitle-focus/",
+   "title": "紧凑口播 · focus",
+   "description": "紧凑口播 · DM Sans. Tight sentence case with a soft word-by-word focus pull.",
+   "kind": "look",
+   "tags": [
+    "bold",
+    "karaoke"
+   ],
+   "licence": "MIT",
+   "digest": "263e84e460bcb10225e4248569f7d880469f36e21a1f5c66727d17e09655b2d0",
+   "preview": {
+    "video": {
+     "path": "preview.mp4",
+     "bytes": 51439,
+     "sha256": "ceb6ef62dac133229a90a42ab770e4f38bf149796681c21d5920f601b86e26d8"
+    },
+    "still": {
+     "path": "preview.jpg",
+     "bytes": 15329,
+     "sha256": "86379b72bd1819fe4547f8006be8f504c7c207b530c723ad8cada841dafad435"
+    }
+   },
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 541,
+     "sha256": "4e77366bc678e2f141245584a7a98fb038b4bf66a04367c7c5c4c7928c425a52"
+    },
+    {
+     "path": "example.html",
+     "bytes": 2271,
+     "sha256": "865310c0abdbbfa7905ffbfe04cd64323d4ec03845073e864052a4e0782c3d1c"
+    }
+   ]
+  },
+  {
+   "name": "subtitle-folio",
+   "folder": "guides/subtitles/subtitle-folio/",
+   "title": "斜体书刊 · folio",
+   "description": "斜体书刊 · Newsreader / Noto Serif SC. A softly lifted serif line for names, quotes and quieter asides.",
+   "kind": "look",
+   "tags": [
+    "quiet",
+    "line"
+   ],
+   "licence": "MIT",
+   "digest": "946346d18bff2e562982418f54d2e1b5af7a8d299d118a29b5fff29e59e7bb73",
+   "preview": {
+    "video": {
+     "path": "preview.mp4",
+     "bytes": 48537,
+     "sha256": "b766bd3656d42afa7ede7ebb171763a14caca47da0a73468f4cd7f5370885884"
+    },
+    "still": {
+     "path": "preview.jpg",
+     "bytes": 14278,
+     "sha256": "7847b91ccdbe3e6c9eb090a03ad1b7c43e0096a15233667d4c5b9342f2d531ee"
+    }
+   },
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 574,
+     "sha256": "c60184f81b5434ec5d0682079e81cb67722322e9db25baee95d11a8cb203c5cf"
+    },
+    {
+     "path": "example.html",
+     "bytes": 2257,
+     "sha256": "1a8bec9690b75d3446eaecefa785a1a3cc64775c5a15d239295e198c31bef8e2"
     }
    ]
   },
@@ -24612,6 +24723,43 @@
      "path": "example.html",
      "bytes": 1530,
      "sha256": "98fb28ae8c303c3f43efe39b717c032373b72d9c9c7e8b6894e77603a779978c"
+    }
+   ]
+  },
+  {
+   "name": "subtitle-rush",
+   "folder": "guides/subtitles/subtitle-rush/",
+   "title": "窄体快切 · rush",
+   "description": "窄体快切 · DM Sans / WDXL Lubrifont SC. Slanted capitals and condensed Chinese for short, energetic action beats.",
+   "kind": "look",
+   "tags": [
+    "type",
+    "karaoke"
+   ],
+   "licence": "MIT",
+   "digest": "56ea7ec4a9001680bd080e315923ef854bdd4abb5688ff4e1fbba6a28376375e",
+   "preview": {
+    "video": {
+     "path": "preview.mp4",
+     "bytes": 62743,
+     "sha256": "789dd0f2cb14c7fb18da402f427a4734c5fef3e92a2a290eb2589d1cc975f104"
+    },
+    "still": {
+     "path": "preview.jpg",
+     "bytes": 13310,
+     "sha256": "482ab86f7d996b71f2bc06a2087b8aa764670961f62f42a4aa08cb6c4445d463"
+    }
+   },
+   "files": [
+    {
+     "path": "SKILL.md",
+     "bytes": 592,
+     "sha256": "9f0c06dbeb2c79094b67fbc5fcd86eed34c54235c082070012a9647649b0b442"
+    },
+    {
+     "path": "example.html",
+     "bytes": 2405,
+     "sha256": "7d844149271b8bc90626dd176922ebe0fb86fb24ff30bf13d7c0d59b3aed0384"
     }
    ]
   },
